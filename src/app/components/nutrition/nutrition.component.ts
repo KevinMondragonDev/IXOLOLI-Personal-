@@ -1,6 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { NutritionService, MealSlot, FoodItem } from '../../services/nutrition.service';
 
 interface SelectedItem {
@@ -13,7 +14,7 @@ interface SelectedItem {
 @Component({
   selector: 'app-nutrition',
   standalone: true,
-  imports: [CommonModule, FormsModule],
+  imports: [CommonModule, RouterModule, FormsModule],
   template: `
     <div class="min-h-screen bg-gray-950 text-gray-100 font-sans pb-32">
       <!-- Sticky Header + Meal Tabs -->
@@ -26,6 +27,9 @@ interface SelectedItem {
               </h1>
               <p class="text-gray-500 text-xs md:text-sm">Plan diario · {{ totalSelected }} / {{ totalPortions }} porciones</p>
             </div>
+            <a routerLink="/entrenamiento" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs font-medium transition-colors border border-gray-700">
+              🏃 Entrenamiento
+            </a>
           </div>
 
           <!-- Meal Tabs -->

@@ -6,6 +6,10 @@ export interface Exercise {
   name: string;
   sets: number;
   reps: string;
+  /** Descanso después de la serie (o de la pareja, en superseries). */
+  rest?: string;
+  /** Bloque de la sesión: Calentamiento, Principal, Superserie A… */
+  block?: string;
 }
 
 export type DayType = 'fuerza' | 'carrera' | 'descanso';
@@ -30,6 +34,7 @@ export interface Phase {
   taperWeeks?: number[];
   taperNote?: string;
   strength: { A: StrengthSession; B: StrengthSession; C: StrengthSession };
+  runComplements: Record<RunSlot, Exercise[]>;
 }
 
 export interface RunWeek {
@@ -46,7 +51,10 @@ export interface TrainingPlan {
   weekTemplate: DayTemplate[];
   phases: Phase[];
   restDay: StrengthSession;
-  easyRunExtra: Exercise;
+  strengthWarmup: Exercise[];
+  strengthCooldown: Exercise[];
+  runWarmup: Exercise[];
+  runCooldown: Exercise[];
   running: RunWeek[];
 }
 
@@ -55,6 +63,8 @@ export interface PlannedDay {
   day: string;
   type: DayType;
   focus: string;
+  /** Duración aproximada de la sesión completa. */
+  duration: string;
   exercises: Exercise[];
   phase: Phase;
   deload: boolean;
@@ -92,19 +102,25 @@ export class TrainingService {
     const deload = !!run?.deload;
     const taper = !!phase.taperWeeks?.includes(week);
 
+    const base = { day: template.day, phase, deload, taper };
+
     if (template.type === 'fuerza') {
       const session = phase.strength[template.slot as 'A' | 'B' | 'C'];
-      return { day: template.day, type: 'fuerza', focus: session.focus, exercises: session.exercises, phase, deload, taper };
+      const exercises = [...plan.strengthWarmup, ...session.exercises, ...plan.strengthCooldown];
+      return { ...base, type: 'fuerza', focus: session.focus, duration: '≈ 60 min', exercises };
     }
 
     if (template.type === 'carrera') {
       const slot = template.slot as RunSlot;
-      const exercises: Exercise[] = [{ name: run?.[slot] ?? '—', sets: 1, reps: '' }];
-      if (slot === 'suave') exercises.push(plan.easyRunExtra);
-      return { day: template.day, type: 'carrera', focus: RUN_LABELS[slot], exercises, phase, deload, taper };
+      const mainRun: Exercise = { block: 'Carrera', name: run?.[slot] ?? '—', sets: 1, reps: '' };
+      const complement = phase.runComplements[slot] ?? [];
+      const exercises = [...plan.runWarmup, mainRun, ...complement, ...plan.runCooldown];
+      // Desde la fase 2 la carrera larga crece por kilómetros y pasa de una hora.
+      const duration = slot === 'largo' && phase.id > 1 ? 'Más de 60 min (según los km)' : '≈ 60 min';
+      return { ...base, type: 'carrera', focus: RUN_LABELS[slot], duration, exercises };
     }
 
-    return { day: template.day, type: 'descanso', focus: plan.restDay.focus, exercises: plan.restDay.exercises, phase, deload, taper };
+    return { ...base, type: 'descanso', focus: plan.restDay.focus, duration: '≈ 45 min', exercises: plan.restDay.exercises };
   }
 
   // ---- Fecha de inicio y semana actual ----

@@ -76,10 +76,11 @@ const SHORT_DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
 
         <!-- Day session -->
         <div *ngIf="day">
-          <div class="flex items-baseline justify-between mb-3">
+          <div class="flex items-baseline justify-between gap-3">
             <h2 class="text-lg font-semibold">{{ day.day }} · {{ day.focus }}</h2>
-            <span class="text-xs text-gray-500">{{ doneCount }} / {{ day.exercises.length }}</span>
+            <span class="text-xs text-gray-500 shrink-0">{{ doneCount }} / {{ day.exercises.length }}</span>
           </div>
+          <p class="text-xs text-gray-400 mb-3">⏱ {{ day.duration }}</p>
           <div class="h-1.5 rounded-full bg-gray-800 mb-4 overflow-hidden">
             <div class="h-full bg-gradient-to-r from-orange-500 to-red-500 transition-all" [style.width.%]="progressPercent"></div>
           </div>
@@ -88,7 +89,10 @@ const SHORT_DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
           <p *ngIf="day.deload && day.type === 'fuerza'" class="mb-3 text-xs text-sky-300">Semana de descarga: quita una serie a cada ejercicio y deja 2-3 repeticiones en reserva.</p>
 
           <div class="space-y-2.5">
-            <button *ngFor="let ex of day.exercises; let i = index" (click)="toggle(i)"
+            <ng-container *ngFor="let ex of day.exercises; let i = index">
+            <h3 *ngIf="ex.block && ex.block !== day.exercises[i - 1]?.block"
+                class="pt-3 text-xs font-semibold uppercase tracking-wide text-orange-300/80">{{ ex.block }}</h3>
+            <button (click)="toggle(i)"
                     class="w-full flex items-start gap-3 p-4 rounded-xl border text-left transition-colors"
                     [ngClass]="{
                       'bg-emerald-900/20 border-emerald-500/30': isDone(i),
@@ -100,11 +104,13 @@ const SHORT_DAYS = ['Lun', 'Mar', 'Mié', 'Jue', 'Vie', 'Sáb', 'Dom'];
               </span>
               <span class="flex-1">
                 <span class="block text-sm" [class.line-through]="isDone(i)" [class.text-gray-500]="isDone(i)">{{ ex.name }}</span>
-                <span *ngIf="ex.reps" class="block text-xs text-gray-400 mt-0.5">
+                <span *ngIf="ex.reps || ex.rest" class="block text-xs text-gray-400 mt-0.5">
                   <ng-container *ngIf="ex.sets > 1">{{ ex.sets }} × </ng-container>{{ ex.reps }}
+                  <span *ngIf="ex.rest" class="text-gray-500"> · descanso {{ ex.rest }}</span>
                 </span>
               </span>
             </button>
+            </ng-container>
           </div>
         </div>
 

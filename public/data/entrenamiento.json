@@ -1,57 +1,225 @@
-[
-  {
-    "day": "Lunes",
-    "focus": "Día 1: Empuje (Pecho, Hombros, Tríceps)",
+{
+  "goal": {
+    "race": "Spartan Beast",
+    "distance": "21 km · ~30 obstáculos",
+    "totalWeeks": 32,
+    "summary": "Plan de 32 semanas para pasar de correr menos de 2 km a terminar una Spartan Beast. Cada 4.ª semana es de descarga (menos volumen) para recuperar."
+  },
+  "rules": [
+    "Corre a ritmo de conversación (zona 2) salvo cuando el día diga 'fuerte', 'umbral' o 'cuesta'.",
+    "Si algo duele (no cansancio, dolor), cambia ese día por caminata y movilidad.",
+    "Nunca subas el kilometraje del sábado más de ~10 % por semana; si una semana sale mal, repítela.",
+    "En la carrera, cada obstáculo fallado = 30 burpees. El agarre y los burpees se entrenan desde la semana 1."
+  ],
+  "weekTemplate": [
+    { "day": "Lunes", "type": "fuerza", "slot": "A" },
+    { "day": "Martes", "type": "carrera", "slot": "calidad" },
+    { "day": "Miércoles", "type": "fuerza", "slot": "B" },
+    { "day": "Jueves", "type": "carrera", "slot": "suave" },
+    { "day": "Viernes", "type": "fuerza", "slot": "C" },
+    { "day": "Sábado", "type": "carrera", "slot": "largo" },
+    { "day": "Domingo", "type": "descanso", "slot": "descanso" }
+  ],
+  "phases": [
+    {
+      "id": 1,
+      "name": "Base",
+      "weeks": [1, 8],
+      "goal": "Pasar de caminar-trotar a correr 30 min seguidos. Fuerza general y empezar a entrenar agarre.",
+      "strength": {
+        "A": {
+          "focus": "Fuerza A: Pierna y core",
+          "exercises": [
+            { "name": "Sentadilla libre con barra", "sets": 4, "reps": "6-8" },
+            { "name": "Peso muerto rumano con mancuernas", "sets": 3, "reps": "8-10" },
+            { "name": "Zancadas caminando con mancuernas", "sets": 3, "reps": "10 por pierna" },
+            { "name": "Elevación de pantorrilla de pie (tobillos fuertes para terreno irregular)", "sets": 3, "reps": "15" },
+            { "name": "Plancha frontal", "sets": 3, "reps": "40 s" },
+            { "name": "Pallof press en polea (core anti-rotación)", "sets": 3, "reps": "10 por lado" }
+          ]
+        },
+        "B": {
+          "focus": "Fuerza B: Tracción y agarre",
+          "exercises": [
+            { "name": "Dominadas asistidas o negativas (bajar en 4 s)", "sets": 4, "reps": "5-8" },
+            { "name": "Remo con barra", "sets": 4, "reps": "8" },
+            { "name": "Colgarse de la barra (dead hang)", "sets": 4, "reps": "Máximo tiempo" },
+            { "name": "Face pulls con cuerda", "sets": 3, "reps": "12-15" },
+            { "name": "Caminata del granjero con mancuernas pesadas", "sets": 4, "reps": "30 m" },
+            { "name": "Curl martillo con mancuernas", "sets": 3, "reps": "10" }
+          ]
+        },
+        "C": {
+          "focus": "Fuerza C: Empuje y acondicionamiento",
+          "exercises": [
+            { "name": "Peso muerto convencional", "sets": 3, "reps": "5" },
+            { "name": "Press de banca con barra", "sets": 3, "reps": "6-8" },
+            { "name": "Press militar con mancuernas", "sets": 3, "reps": "8-10" },
+            { "name": "Flexiones", "sets": 3, "reps": "Al fallo" },
+            { "name": "Burpees con buena técnica (pecho al piso)", "sets": 5, "reps": "5" },
+            { "name": "Bear crawl (gateo de oso)", "sets": 4, "reps": "15 m" }
+          ]
+        }
+      }
+    },
+    {
+      "id": 2,
+      "name": "Construcción",
+      "weeks": [9, 16],
+      "goal": "Llegar a 10 km en terracería, empezar cuestas e intervalos. Agarre más pesado y primeros circuitos de obstáculos.",
+      "strength": {
+        "A": {
+          "focus": "Fuerza A: Pierna unilateral y core",
+          "exercises": [
+            { "name": "Sentadilla libre con barra", "sets": 4, "reps": "5" },
+            { "name": "Step-ups a cajón con mancuernas", "sets": 3, "reps": "10 por pierna" },
+            { "name": "Peso muerto rumano a una pierna", "sets": 3, "reps": "8 por lado" },
+            { "name": "Elevación de pantorrilla a una pierna", "sets": 3, "reps": "12 por lado" },
+            { "name": "Hollow hold (posición de banana)", "sets": 3, "reps": "30 s" },
+            { "name": "Plancha lateral", "sets": 3, "reps": "30 s por lado" }
+          ]
+        },
+        "B": {
+          "focus": "Fuerza B: Tracción y agarre pesado",
+          "exercises": [
+            { "name": "Dominadas (con lastre si haces más de 8)", "sets": 5, "reps": "Máximo" },
+            { "name": "Remo invertido en barra o TRX", "sets": 3, "reps": "10" },
+            { "name": "Dead hang colgado de toallas", "sets": 4, "reps": "Máximo tiempo" },
+            { "name": "Cambios de mano colgado en la barra (simula monkey bars)", "sets": 3, "reps": "10 cambios" },
+            { "name": "Caminata del granjero pesada", "sets": 4, "reps": "40 m" },
+            { "name": "Pinch grip: sostener 2 discos lisos con los dedos", "sets": 3, "reps": "30 s" }
+          ]
+        },
+        "C": {
+          "focus": "Fuerza C: Fuerza total + circuito OCR",
+          "exercises": [
+            { "name": "Peso muerto convencional", "sets": 4, "reps": "4-5" },
+            { "name": "Press militar con barra", "sets": 3, "reps": "6" },
+            { "name": "Fondos en paralelas", "sets": 3, "reps": "8-12" },
+            { "name": "Circuito OCR: 10 burpees + 20 m costal/sandbag cargado + 10 kettlebell swings + 20 m bear crawl", "sets": 3, "reps": "Rondas, 90 s descanso" }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "name": "Específica",
+      "weeks": [17, 24],
+      "goal": "Long runs de 11 a 16 km en trail, cuestas largas, cargas pesadas y practicar obstáculos cansado.",
+      "strength": {
+        "A": {
+          "focus": "Fuerza A: Pierna explosiva",
+          "exercises": [
+            { "name": "Sentadilla frontal", "sets": 4, "reps": "6" },
+            { "name": "Sentadilla búlgara con mancuernas", "sets": 3, "reps": "8 por pierna" },
+            { "name": "Saltos al cajón (box jumps)", "sets": 4, "reps": "5" },
+            { "name": "Peso muerto rumano con barra", "sets": 3, "reps": "8" },
+            { "name": "Elevación de puntas (tibial) contra la pared", "sets": 3, "reps": "15" },
+            { "name": "Rueda abdominal", "sets": 3, "reps": "10" }
+          ]
+        },
+        "B": {
+          "focus": "Fuerza B: Trepar y cargar",
+          "exercises": [
+            { "name": "Dominadas lastradas o máximas", "sets": 5, "reps": "5" },
+            { "name": "Trepa de cuerda (o jalón agarrando toalla/cuerda)", "sets": 4, "reps": "6" },
+            { "name": "Dead hang a una mano, alternando", "sets": 3, "reps": "20 s por mano" },
+            { "name": "Colgado en barra + rodillas al pecho", "sets": 3, "reps": "10" },
+            { "name": "Sandbag / costal del piso al hombro", "sets": 4, "reps": "5 por lado" },
+            { "name": "Caminata del granjero", "sets": 3, "reps": "60 m" }
+          ]
+        },
+        "C": {
+          "focus": "Fuerza C: Simulacro de obstáculos",
+          "exercises": [
+            { "name": "Peso muerto convencional", "sets": 3, "reps": "5" },
+            { "name": "Circuito: 400 m trote + 15 burpees + 40 m cubeta/costal abrazado + 10 wall balls + 20 m arrastre (trineo o llanta) + 30 s colgado", "sets": 4, "reps": "Rondas, 2 min descanso" },
+            { "name": "Lanzamiento de lanza (palo de escoba a un costal o paca a 8-10 m)", "sets": 1, "reps": "20 lanzamientos" }
+          ]
+        }
+      }
+    },
+    {
+      "id": 4,
+      "name": "Pico y carrera",
+      "weeks": [25, 32],
+      "goal": "Long runs de 17 a 21 km con burpees y cargas, después bajar volumen (taper) para llegar fresco a la carrera.",
+      "taperWeeks": [31, 32],
+      "taperNote": "Semana de taper: haz solo la mitad de las series y nada al fallo.",
+      "strength": {
+        "A": {
+          "focus": "Fuerza A: Mantener pierna",
+          "exercises": [
+            { "name": "Sentadilla libre con barra", "sets": 3, "reps": "5" },
+            { "name": "Step-ups con mochila cargada", "sets": 3, "reps": "12 por pierna" },
+            { "name": "Saltos laterales sobre línea o banco", "sets": 3, "reps": "10" },
+            { "name": "Elevación de pantorrilla de pie", "sets": 3, "reps": "15" },
+            { "name": "Plancha con arrastre de disco", "sets": 3, "reps": "10" }
+          ]
+        },
+        "B": {
+          "focus": "Fuerza B: Agarre de carrera",
+          "exercises": [
+            { "name": "Dominadas", "sets": 4, "reps": "Máximo" },
+            { "name": "Trepa de cuerda (o jalón con toalla)", "sets": 3, "reps": "5" },
+            { "name": "Dead hang + colgado de toallas", "sets": 3, "reps": "Máximo tiempo" },
+            { "name": "Cubeta/costal abrazado (bucket carry)", "sets": 3, "reps": "80 m" },
+            { "name": "Sandbag por encima del hombro", "sets": 3, "reps": "8" }
+          ]
+        },
+        "C": {
+          "focus": "Fuerza C: Simulacro de carrera",
+          "exercises": [
+            { "name": "Circuito: 600 m trote + 20 burpees + 50 m carga pesada + 30 s colgado + 10 kettlebell swings", "sets": 5, "reps": "Rondas, ritmo de carrera" },
+            { "name": "Lanzamiento de lanza", "sets": 1, "reps": "15 lanzamientos" }
+          ]
+        }
+      }
+    }
+  ],
+  "restDay": {
+    "focus": "Descanso activo",
     "exercises": [
-      { "name": "Press de Banca con Barra (Constructor principal de pecho y fuerza)", "sets": 4, "reps": "6-8" },
-      { "name": "Press Inclinado con Mancuernas (Parte alta del pecho)", "sets": 3, "reps": "8-10" },
-      { "name": "Press Militar con Mancuernas (Hombros anchos)", "sets": 4, "reps": "8-10" },
-      { "name": "Elevaciones Laterales con Mancuernas (Hombro lateral en V)", "sets": 4, "reps": "12-15" },
-      { "name": "Extensión de Tríceps en Polea (Usar cuerda para mayor contracción)", "sets": 3, "reps": "10-12" }
+      { "name": "Caminata tranquila", "sets": 1, "reps": "30-45 min" },
+      { "name": "Movilidad: cadera, tobillo y espalda alta", "sets": 1, "reps": "15 min" }
     ]
   },
-  {
-    "day": "Martes",
-    "focus": "Día 2: Tracción (Espalda y Bíceps)",
-    "exercises": [
-      { "name": "Jalón al Pecho en Polea Alta (Espalda ancha)", "sets": 4, "reps": "8-10" },
-      { "name": "Remo con Barra o en máquina (Grosor y densidad)", "sets": 4, "reps": "8-10" },
-      { "name": "Face Pulls con cuerda en polea (Postura y hombro trasero)", "sets": 3, "reps": "12-15" },
-      { "name": "Curl de Bíceps con Barra Z (Volumen del bíceps)", "sets": 3, "reps": "10" },
-      { "name": "Curl Martillo con Mancuernas (Brazo grueso visto de frente)", "sets": 3, "reps": "10-12" }
-    ]
-  },
-  {
-    "day": "Miércoles",
-    "focus": "Día 3: Piernas (Fuerza Inferior)",
-    "exercises": [
-      { "name": "Sentadilla Libre con Barra (El rey para crecer piernas y testosterona)", "sets": 4, "reps": "6-8" },
-      { "name": "Prensa de Piernas / Leg Press (Volumen en cuádriceps)", "sets": 3, "reps": "10-12" },
-      { "name": "Peso Muerto Rumano con Mancuernas (Isquiotibiales)", "sets": 4, "reps": "10" },
-      { "name": "Extensión de Cuádriceps en Máquina (Bombeo final)", "sets": 3, "reps": "12-15" },
-      { "name": "Elevación de Pantorrillas en Máquina (Pausa un segundo arriba)", "sets": 4, "reps": "15-20" }
-    ]
-  },
-  {
-    "day": "Jueves",
-    "focus": "Día 4: Torso (Pecho, Espalda, Brazos)",
-    "exercises": [
-      { "name": "Dominadas o Máquina Asistida (Espalda ancha)", "sets": 3, "reps": "Al fallo" },
-      { "name": "Press de Pecho en Máquina (Enfoque total en contraer)", "sets": 3, "reps": "10-12" },
-      { "name": "Remo con Mancuerna a una mano (Trabajar desequilibrios)", "sets": 3, "reps": "10 por lado" },
-      { "name": "Elevaciones Laterales en Polea (Tensión constante en hombro)", "sets": 3, "reps": "12-15" },
-      { "name": "Superserie: Curl Polea + Tríceps Copa (Brazos gigantes, uno tras otro)", "sets": 3, "reps": "12 de cada uno" }
-    ]
-  },
-  {
-    "day": "Viernes",
-    "focus": "Día 5: Piernas y Core (Para quitar la panza)",
-    "exercises": [
-      { "name": "Peso Muerto Convencional (Constructor de fuerza brutal)", "sets": 4, "reps": "5-8" },
-      { "name": "Sentadilla Hack o Zancadas (Remate para piernas)", "sets": 3, "reps": "10-12" },
-      { "name": "Curl de Isquios acostado en Máquina (Parte trasera de pierna)", "sets": 3, "reps": "12" },
-      { "name": "Elevación de Piernas Colgado (Abdomen bajo duro)", "sets": 3, "reps": "12-15" },
-      { "name": "Crunch Abdominal en Polea (Bloques abdominales gruesos)", "sets": 3, "reps": "12-15" }
-    ]
-  }
-]
+  "easyRunExtra": { "name": "Movilidad de cadera y tobillo después de correr", "sets": 1, "reps": "10 min" },
+  "running": [
+    { "week": 1,  "calidad": "8 × (1 min trote + 1:30 caminando)", "suave": "Caminata rápida 25 min", "largo": "6 × (2 min trote + 2 min caminando)" },
+    { "week": 2,  "calidad": "8 × (1:30 trote + 1:30 caminando)", "suave": "6 × (2 min trote + 2 min caminando)", "largo": "5 × (3 min trote + 2 min caminando)" },
+    { "week": 3,  "calidad": "6 × (3 min trote + 1:30 caminando)", "suave": "5 × (3 min trote + 2 min caminando)", "largo": "4 × (5 min trote + 2 min caminando)" },
+    { "week": 4,  "deload": true, "calidad": "5 × (3 min trote + 2 min caminando)", "suave": "Caminata rápida 25 min", "largo": "3 × (5 min trote + 2 min caminando)" },
+    { "week": 5,  "calidad": "3 × (8 min trote + 2 min caminando)", "suave": "4 × (5 min trote + 1 min caminando)", "largo": "2 × (12 min trote + 2 min caminando)" },
+    { "week": 6,  "calidad": "2 × (10 min trote + 2 min caminando) + 5 min trote", "suave": "20 min trote continuo", "largo": "25 min trote continuo" },
+    { "week": 7,  "calidad": "25 min trote continuo", "suave": "20 min trote suave", "largo": "30 min trote continuo" },
+    { "week": 8,  "deload": true, "calidad": "20 min trote suave", "suave": "20 min trote suave", "largo": "PRUEBA: 5 km a tu ritmo (caminar está permitido)" },
+
+    { "week": 9,  "calidad": "30 min suave + 6 × 20 s progresivos", "suave": "25 min suave", "largo": "5 km" },
+    { "week": 10, "calidad": "15 min suave + 6 × 1 min en cuesta (bajar caminando)", "suave": "30 min suave", "largo": "6 km" },
+    { "week": 11, "calidad": "15 min suave + 8 × 1 min en cuesta", "suave": "30 min suave", "largo": "7 km" },
+    { "week": 12, "deload": true, "calidad": "25 min suave", "suave": "25 min suave", "largo": "5 km" },
+    { "week": 13, "calidad": "6 × (3 min fuerte + 2 min trote)", "suave": "35 min suave", "largo": "8 km" },
+    { "week": 14, "calidad": "15 min suave + 10 × 1 min en cuesta", "suave": "35 min suave", "largo": "9 km en terracería" },
+    { "week": 15, "calidad": "5 × (4 min fuerte + 2 min trote)", "suave": "40 min suave", "largo": "10 km en terracería" },
+    { "week": 16, "deload": true, "calidad": "30 min suave", "suave": "30 min suave", "largo": "PRUEBA: 10 km en terracería o trail" },
+
+    { "week": 17, "calidad": "15 min suave + 8 × 90 s en cuesta", "suave": "40 min suave", "largo": "11 km trail" },
+    { "week": 18, "calidad": "4 × (6 min umbral + 2 min trote)", "suave": "40 min suave", "largo": "12 km trail" },
+    { "week": 19, "calidad": "15 min suave + 10 × 90 s en cuesta", "suave": "45 min suave", "largo": "13 km trail con 3 paradas de 20 burpees" },
+    { "week": 20, "deload": true, "calidad": "30 min suave", "suave": "35 min suave", "largo": "9 km trail" },
+    { "week": 21, "calidad": "3 × (10 min umbral + 3 min trote)", "suave": "45 min suave", "largo": "14 km trail" },
+    { "week": 22, "calidad": "15 min suave + 12 × 90 s en cuesta", "suave": "45 min suave", "largo": "15 km trail + 3 cargas de 200 m (cubeta o costal)" },
+    { "week": 23, "calidad": "5 × (5 min umbral + 2 min trote)", "suave": "50 min suave", "largo": "16 km trail" },
+    { "week": 24, "deload": true, "calidad": "30 min suave", "suave": "35 min suave", "largo": "10 km trail" },
+
+    { "week": 25, "calidad": "15 min suave + 8 × 2 min cuesta fuerte", "suave": "50 min suave", "largo": "17 km trail" },
+    { "week": 26, "calidad": "3 × (12 min umbral + 3 min trote)", "suave": "50 min suave", "largo": "18 km simulación: cada 2 km, 15 burpees o 100 m de carga" },
+    { "week": 27, "calidad": "15 min suave + 10 × 2 min cuesta fuerte", "suave": "55 min suave", "largo": "19 km trail" },
+    { "week": 28, "deload": true, "calidad": "35 min suave", "suave": "40 min suave", "largo": "12 km trail" },
+    { "week": 29, "calidad": "4 × (10 min umbral + 3 min trote)", "suave": "55 min suave", "largo": "21 km simulación Beast a ritmo cómodo, con burpees y cargas" },
+    { "week": 30, "calidad": "15 min suave + 10 × 2 min cuesta fuerte", "suave": "50 min suave", "largo": "16 km trail" },
+    { "week": 31, "calidad": "6 × (3 min a ritmo de carrera + 2 min trote)", "suave": "40 min suave", "largo": "10 km suave" },
+    { "week": 32, "calidad": "25 min suave + 4 × 20 s progresivos", "suave": "20 min muy suave", "largo": "🏁 SPARTAN BEAST" }
+  ]
+}

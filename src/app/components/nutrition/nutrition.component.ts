@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
-import { RouterModule } from '@angular/router';
 import { FormsModule } from '@angular/forms';
+import { RouterModule } from '@angular/router';
 import { NutritionService, MealSlot, FoodItem } from '../../services/nutrition.service';
 
 interface SelectedItem {
@@ -27,8 +27,8 @@ interface SelectedItem {
               </h1>
               <p class="text-gray-500 text-xs md:text-sm">Plan diario · {{ totalSelected }} / {{ totalPortions }} porciones</p>
             </div>
-            <a routerLink="/" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs font-medium transition-colors border border-gray-700">
-              ← Tablero
+            <a routerLink="/entrenamiento" class="px-3 py-1.5 bg-gray-800 hover:bg-gray-700 text-gray-300 rounded-lg text-xs font-medium transition-colors border border-gray-700">
+              🏃 Entrenamiento
             </a>
           </div>
 
